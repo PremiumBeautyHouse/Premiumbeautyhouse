@@ -1,26 +1,156 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* ---------- Design tokens ---------- */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Fonts (next/font variables set in layout.tsx) */
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
+  --font-heading: var(--font-playfair), Georgia, serif;
+  --font-logo: var(--font-cinzel), Georgia, serif;
+
+  /* Extra breakpoints: widescreen + 2K/4K */
+  --breakpoint-3xl: 120rem; /* 1920px */
+  --breakpoint-4xl: 160rem; /* 2560px */
+
+  /* Brand colours */
+  --color-gold: #d9a646;
+  --color-gold-light: #f0c977;
+  --color-gold-dark: #a8781f;
+  --color-cocoa: #1b110b;
+  --color-cocoa-2: #2a1a11;
+  --color-cocoa-3: #3a2518;
+  --color-cream: #fbf1e6;
+  --color-cream-2: #f5e4d2;
+  --color-ink: #2b1d14;
+  --color-ink-muted: #5a4535;
+  --color-on-dark: #f3e7da;
+  --color-on-dark-muted: #d8c6b4;
+
+  /* Fluid type scale (mobile 16px body -> widescreen 20px) */
+  --text-tiny: clamp(0.8125rem, 0.78rem + 0.12vw, 0.9375rem);
+  --text-small: clamp(0.875rem, 0.85rem + 0.15vw, 1.0625rem);
+  --text-body: clamp(1rem, 0.95rem + 0.25vw, 1.25rem);
+  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.375rem);
+  --text-h3: clamp(1.125rem, 1rem + 0.6vw, 1.625rem);
+  --text-h2: clamp(1.625rem, 1.2rem + 1.6vw, 3rem);
+  --text-h1: clamp(2.25rem, 1.5rem + 3vw, 4.5rem);
+  --text-stat: clamp(1.25rem, 1rem + 1.5vw, 2rem);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* 64px mobile -> ~74px @1280 -> ~85px @1536 -> 92px @1920+ */
+  --nav-h: clamp(64px, 4.2vw + 20px, 92px);
+}
+
+/* Navbar/footer logo is sized from the navbar height, so there is always
+   equal breathing room above and below it on every screen. */
+.logo-emblem-sm {
+  height: calc(var(--nav-h) * 0.66);
+  width: calc(var(--nav-h) * 0.66);
+}
+.logo-word-sm {
+  font-size: calc(var(--nav-h) * 0.31);
+}
+.logo-sub-sm {
+  font-size: max(0.625rem, calc(var(--nav-h) * 0.125));
+}
+
+html {
+  scroll-padding-top: var(--nav-h);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.7;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ---------- Layout ---------- */
+@layer components {
+  .container-main {
+    width: min(92%, 1440px);
+    margin-inline: auto;
+  }
+  @media (min-width: 1920px) {
+    .container-main {
+      width: min(92%, 1800px);
+    }
+  }
+  @media (min-width: 2560px) {
+    .container-main {
+      width: min(92%, 2200px);
+    }
+  }
+
+  .section-pad {
+    padding-block: clamp(3rem, 6vw, 7rem);
+  }
+
+  .gold-text {
+    background: linear-gradient(180deg, #f6d68f 0%, #d9a646 55%, #a8781f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .btn-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.65em 1.6em;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: var(--text-small);
+    color: var(--color-cocoa);
+    background: linear-gradient(180deg, #f3cf7f 0%, #d9a646 100%);
+    box-shadow: 0 6px 20px -8px rgb(217 166 70 / 0.7);
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease,
+      filter 0.2s ease;
+  }
+  .btn-gold:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 26px -8px rgb(217 166 70 / 0.8);
+  }
+  .btn-gold:focus-visible,
+  .focus-ring:focus-visible {
+    outline: 2px solid var(--color-gold-light);
+    outline-offset: 3px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: var(--text-body);
+  }
+  .eyebrow::before,
+  .eyebrow::after {
+    content: "";
+    width: 1.75rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.6;
+  }
 }
