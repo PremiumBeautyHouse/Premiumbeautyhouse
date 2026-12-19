@@ -3,6 +3,7 @@ import Navbar from "./components/Navbar";
 import Logo from "./components/Logo";
 import FooterGroup from "./components/FooterGroup";
 import SmartImage from "./components/SmartImage";
+import WhatsAppButton from "./components/WhatsAppButton";
 import TestimonialSlider, { type Testimonial } from "./components/TestimonialSlider";
 import {
   BowlIcon,
@@ -115,6 +116,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <WhatsAppButton />
     </>
   );
 }
@@ -197,7 +199,7 @@ function Soaps() {
           {soaps.map((s) => (
             <li key={s.name}>
               <article className="group flex h-full flex-col overflow-hidden rounded-2xl bg-[#fdf6ec] shadow-[0_10px_30px_-18px_rgb(43_29_20/0.45)] ring-1 ring-gold/20">
-                <div className="relative aspect-square w-full overflow-hidden bg-cream-2">
+                <div className="relative aspect-[4/5] sm:aspect-square w-full overflow-hidden bg-cream-2">
                   <SmartImage
                     src={`/images/${s.img}.webp`}
                     alt={s.name}
@@ -206,10 +208,10 @@ function Soaps() {
                   />
                 </div>
                 <div className="flex flex-1 flex-col px-2.5 py-3 text-center sm:px-3 sm:py-3.5">
-                  <h3 className="line-clamp-2 font-heading text-[clamp(0.95rem,0.9rem+0.25vw,1.15rem)] font-semibold leading-snug text-ink">
+                  <h3 className="text-balance font-heading text-[clamp(0.95rem,0.9rem+0.25vw,1.15rem)] font-semibold leading-snug text-ink">
                     {s.name}
                   </h3>
-                  <p className="mt-1 line-clamp-2 text-tiny leading-snug text-ink-muted">{s.desc}</p>
+                  <p className="mt-1 text-pretty text-tiny leading-snug text-ink-muted">{s.desc}</p>
                 </div>
               </article>
             </li>
